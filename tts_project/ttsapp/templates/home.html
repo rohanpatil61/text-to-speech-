@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Speech Converter</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #68BA7F, #3E8E68);
+            color: #FFFFFF;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #E1F3E5; /* Very light green shade */
+            color: #2C3E50;
+            padding: 30px;
+            border-radius: 12px;
+            width: 480px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h2 {
+            font-size: 28px;
+            color: #185A45;
+            font-weight: 700;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #185A45;
+            margin-bottom: 18px;
+        }
+        textarea {
+            width: 95%;
+            height: 100px;
+            padding: 12px;
+            border-radius: 6px;
+            border: 2px solid #185A45;
+            background: #D8F0DB;
+            color: #2C3E50;
+            outline: none;
+            font-size: 16px;
+            resize: none;
+        }
+        select, button {
+            width: 95%;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 6px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        select {
+            background: #CDEACE;
+            color: #2C3E50;
+            border: 2px solid #185A45;
+        }
+        button {
+            background: #185A45;
+            color: #FFFFFF;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #146C54;
+            transform: scale(1.05);
+        }
+    </style>
+    <script>
+        function validateForm() {
+            let text = document.getElementById("txt").value.trim();
+            if (text === "") {
+                alert("Please enter some text!");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Text to Speech Converter</h2>
+        <p class="subtitle">Enter your text, select a language, and download it as an MP3 file.</p>
+        <form method="post" onsubmit="return validateForm()">
+            {% csrf_token %}
+            <textarea name="txt" id="txt" placeholder="Enter text..."></textarea>
+            <select name="language">
+                <option value="en">English (Default)</option>
+                <option value="hi">Hindi</option>
+                <option value="mr">Marathi</option>
+                <option value="te">Telugu</option>
+                <option value="gu">Gujarati</option>
+                <option value="bn">Bengali</option>
+            </select>
+            <button type="submit">Convert and Download</button>
+        </form>
+    </div>
+</body>
+</html>
